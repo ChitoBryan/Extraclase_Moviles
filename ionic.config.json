@@ -1,0 +1,7 @@
+{
+  "name": "LocalesIonic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
