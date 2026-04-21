@@ -1,20 +1,61 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>LocalesApp 📍</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="page-shell" *ngIf="vista === 'lista'">
+    <ion-button expand="block" (click)="abrirFormulario(null)">+ Agregar</ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <ion-searchbar
+      placeholder="Buscar locales..."
+      [(ngModel)]="textoBuscar"
+      (ionInput)="buscar()">
+    </ion-searchbar>
+
+    <ion-list>
+      <ion-item *ngFor="let local of localesFiltrados" (click)="seleccionar(local)">
+        <ion-avatar slot="start">
+          <div class="avatar-letra">{{ local.descripcion.charAt(0).toUpperCase() }}</div>
+        </ion-avatar>
+
+        <ion-label>
+          <h2 class="local-titulo">{{ local.descripcion }}</h2>
+          <p class="local-codigo">Código: {{ local.id }}</p>
+          <p class="local-reco">{{ local.recomendacion }}</p>
+        </ion-label>
+
+        <ion-button slot="end" fill="clear" (click)="abrirFormulario(local); $event.stopPropagation()">✏️</ion-button>
+        <ion-button slot="end" fill="clear" color="danger" (click)="confirmarEliminar(local); $event.stopPropagation()">🗑️</ion-button>
+      </ion-item>
+
+      <ion-item *ngIf="localesFiltrados.length === 0">
+        <ion-label color="medium">No hay locales registrados.</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="page-shell" *ngIf="vista === 'formulario'">
+    <ion-item>
+      <ion-label position="stacked">Código <span class="req">*</span></ion-label>
+      <ion-input [(ngModel)]="form.id" placeholder="Ej: L001" [readonly]="modoEdicion"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción <span class="req">*</span></ion-label>
+      <ion-textarea [(ngModel)]="form.descripcion" rows="3" placeholder="Nombre y descripción..."></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Recomendación <span class="req">*</span></ion-label>
+      <ion-textarea [(ngModel)]="form.recomendacion" rows="2" placeholder="¿Qué recomiendas?"></ion-textarea>
+    </ion-item>
+
+    <div class="form-btns">
+      <ion-button expand="block" color="success" (click)="guardar()">Guardar</ion-button>
+      <ion-button expand="block" color="warning" (click)="limpiarFormulario()">Limpiar</ion-button>
+      <ion-button expand="block" color="medium" (click)="vista = 'lista'">Cancelar</ion-button>
+    </div>
   </div>
 </ion-content>
